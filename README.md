@@ -1,4 +1,5 @@
 Orquestração em produção (Databricks Workflows / Jobs)
+
 Em produção, eu não rodaria tudo em um único notebook manual. Eu dividiria o pipeline em um Job no Databricks com tarefas menores e dependentes:
 
 Bronze: ingestão bruta dos arquivos que chegam no Volume.
