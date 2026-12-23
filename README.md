@@ -23,7 +23,7 @@ A diferença está no layout físico e em como o Delta organiza os dados: o part
 
 No silver_pedidos, eu escolheria cada um nestes lugares:
 
-Particionamento físico (order_date mensal): onde o volume é muito alto e existe necessidade de operação por diretório — por exemplo, retenção, expurgo ou bloqueio de partições antigas — aceitando o risco de small files e skew.
+Particionamento físico (order_date mensal): onde o volume é muito alto e existe necessidade de operação por diretório — por exemplo, retenção, expurgo ou bloqueio de partições antigas aceitando o risco de small files e skew.
 
 Z-ORDER (customer_id, order_date): onde a tabela já roda OPTIMIZE na manutenção e os filtros de leitura são estáveis, para aproximar registros relacionados dentro dos mesmos arquivos sem alterar a estrutura de pastas.
 
@@ -45,7 +45,7 @@ Controle de paralelismo e lotes: evitar repartition excessivo antes do saveAsTab
 Limpeza segura: executar VACUUM respeitando o período de retenção para remover arquivos antigos já substituídos após merge ou overwrite.
 
 3. Como usei IA neste teste
-Usei IA (Gemini) como apoio para rascunhar, organizar e revisar trechos do notebook em Databricks, mas tratando o resultado como rascunho — nunca como verdade absoluta.
+Usei IA (Gemini) como apoio para rascunhar, organizar e revisar trechos do notebook em Databricks, mas tratando o resultado como rascunho nunca como verdade absoluta.
 
 Prompts que mais ajudaram:
 
@@ -57,4 +57,4 @@ Pedir comentários linha a linha no código para facilitar a explicação de cad
 
 Pedir revisão das respostas dissertativas e das perguntas da Parte 5 para deixar o texto mais claro e alinhado ao enunciado.
 
-Onde a IA errou e como eu percebi: logo no começo, a sugestão assumia conversões diretas de data/timestamp e gravação simples (append) na quarentena. Quando rodei no modo ANSI do Databricks Serverless, isso quebrou com formatos mistos (como 05/11/2026) e deixava margem para duplicar rejeitados se o lote rodasse de novo. Só peguei isso executando o fluxo de ponta a ponta — e aí troquei por try_cast, try_to_date e try_to_timestamp, registrei o motivo na quarentena e passei a usar replaceWhere por _source_file (com escape de aspas simples).
+Onde a IA errou e como eu percebi: logo no começo, a sugestão assumia conversões diretas de data/timestamp e gravação simples (append) na quarentena. Quando rodei no modo ANSI do Databricks Serverless, isso quebrou com formatos mistos (como 05/11/2026) e deixava margem para duplicar rejeitados se o lote rodasse de novo. Só peguei isso executando o fluxo de ponta a ponta e com isso, troquei por try_cast, try_to_date e try_to_timestamp, registrei o motivo na quarentena e passei a usar replaceWhere por _source_file (com escape de aspas simples).
